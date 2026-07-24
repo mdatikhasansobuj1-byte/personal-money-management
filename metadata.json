@@ -1,0 +1,8 @@
+{
+  "name": "Remix: My Wealth Hub",
+  "description": "A professional Personal Finance Management System with hierarchical category trees, Bangladeshi financial templates (Bkash, Nagad, Rocket, Upay), multi-currency accounting, and comprehensive transaction tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "User profile, role, device, browser, country, and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "user"] },
+        "country": { "type": "string" },
+        "device": { "type": "string" },
+        "browser": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "preferredCurrency": { "type": "string" },
+        "timezone": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "lastLogin": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "transactions": {
+      "title": "Financial Transactions",
+      "description": "User transaction records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense", "transfer"] },
+        "amount": { "type": "number" },
+        "accountId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "date": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "required": ["id", "userId", "type", "amount", "date"]
+    },
+    "accounts": {
+      "title": "User Accounts",
+      "description": "Bank accounts, cash, and MFS accounts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "balance": { "type": "number" }
+      },
+      "required": ["id", "userId", "name", "type"]
+    },
+    "categories": {
+      "title": "User Categories",
+      "description": "Category hierarchy nodes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" }
+      },
+      "required": ["id", "userId", "name", "type"]
+    },
+    "invitations": {
+      "title": "Invitation Links",
+      "description": "Owner invitation codes and redemption status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "inviterUid": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "code", "inviterUid"]
+    },
+    "system_announcements": {
+      "title": "System Announcements",
+      "description": "Public system broadcasts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "content"]
+    },
+    "app_config": {
+      "title": "Application Configuration",
+      "description": "Global application config and owner UID settings",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "appName": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerUid", "appName", "appVersion", "maintenanceMode"]
+    },
+    "system_logs": {
+      "title": "System Logs",
+      "description": "Application logs and runtime error telemetry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "level": { "type": "string" },
+        "source": { "type": "string" },
+        "message": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "level", "message"]
+    },
+    "audit_logs": {
+      "title": "Audit Logs",
+      "description": "Security and governance audit events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "action": { "type": "string" },
+        "actor": { "type": "string" },
+        "target": { "type": "string text" }
+      },
+      "required": ["id", "timestamp", "action"]
+    }
+  }
+}

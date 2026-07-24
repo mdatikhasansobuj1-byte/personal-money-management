@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isAuthenticated() && (
+        (request.auth.token.email != null && request.auth.token.email.lower() == 'mdatikhasansobuj1@gmail.com') ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner')
+      );
+    }
+
+    // Users Collection Rule
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isOwner());
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      // Prevent non-owners from modifying the 'role' field
+      allow update: if isAuthenticated() && (
+        isOwner() || (
+          request.auth.uid == userId &&
+          (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']))
+        )
+      );
+      allow delete: if isOwner();
+    }
+
+    // Transactions Collection Rule
+    match /transactions/{docId} {
+      allow read, write: if isAuthenticated() && (
+        isOwner() ||
+        (resource == null && request.resource.data.userId == request.auth.uid) ||
+        (resource != null && resource.data.userId == request.auth.uid)
+      );
+    }
+
+    // Accounts Collection Rule
+    match /accounts/{docId} {
+      allow read, write: if isAuthenticated() && (
+        isOwner() ||
+        (resource == null && request.resource.data.userId == request.auth.uid) ||
+        (resource != null && resource.data.userId == request.auth.uid)
+      );
+    }
+
+    // Categories Collection Rule
+    match /categories/{docId} {
+      allow read, write: if isAuthenticated() && (
+        isOwner() ||
+        (resource == null && request.resource.data.userId == request.auth.uid) ||
+        (resource != null && resource.data.userId == request.auth.uid)
+      );
+    }
+
+    // Invitations Collection Rule
+    match /invitations/{docId} {
+      allow read: if true;
+      allow create, update: if isAuthenticated();
+      allow delete: if isOwner();
+    }
+
+    // System Announcements Rule
+    match /system_announcements/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Application Configuration Rule
+    match /app_config/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // System Logs Rule
+    match /system_logs/{docId} {
+      allow read: if isOwner();
+      allow create: if isAuthenticated();
+      allow update, delete: if isOwner();
+    }
+
+    // Audit Logs Rule
+    match /audit_logs/{docId} {
+      allow read: if isOwner();
+      allow create: if isAuthenticated();
+      allow update, delete: if isOwner();
+    }
+  }
+}
+
